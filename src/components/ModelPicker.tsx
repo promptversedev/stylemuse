@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/IconSprite";
+import { TileImage } from "@/components/TileImage";
 
 export type ModelPickerItem = {
   id: string;
@@ -112,8 +113,7 @@ export function ModelPicker({
                   title={[model.name, model.gender, model.ageGroup, model.bodyType].filter(Boolean).join(" · ")}
                   onClick={() => onSelect(model.id)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="tile__media" src={model.imageUrl} alt={model.name} loading="lazy" decoding="async" />
+                  <TileImage className="tile__media" src={model.imageUrl} alt={model.name} />
                   <span className="tile__name">{model.name}</span>
                   <span className="tile__check">
                     <Icon id="i-check" />

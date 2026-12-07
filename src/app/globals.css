@@ -1016,3 +1016,21 @@ section + section > .embedpicker__section {
   line-height: 1;
   box-shadow: 0 1px 4px rgba(23, 19, 14, 0.25);
 }
+
+/* Catalogue pictures (TileImage) ---------------------------------------------
+   While a picture is on its way its tile shimmers softly; it then fades in. */
+.lazyimg.is-pending {
+  color: transparent; /* no alt text flashing while the picture is on its way */
+  background: linear-gradient(100deg, var(--surface-3) 30%, var(--surface-2) 50%, var(--surface-3) 70%);
+  background-size: 250% 100%;
+  animation: lazyimg-shimmer 1.3s ease-in-out infinite;
+}
+.lazyimg.is-fresh { animation: lazyimg-in .3s ease-out both; }
+@keyframes lazyimg-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes lazyimg-in { from { opacity: 0; } }
+/* A background tile takes its picture's own shape once the picture is in. Until then it holds a 3:4 place, so the
+   grid does not collapse into a strip of names (which would put dozens of tiles "on screen" at once). */
+.tile--bg .tile__media:not(.is-loaded) { aspect-ratio: 3 / 4; }
+@media (prefers-reduced-motion: reduce) {
+  .lazyimg.is-pending, .lazyimg.is-fresh { animation: none; }
+}

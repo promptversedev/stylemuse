@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useEmbedFilters } from "@/components/EmbedFilters";
 import { filterStyles } from "@/components/FilterSelect";
+import { TileImage } from "@/components/TileImage";
 
 /**
  * The grid shown inside the embed popup.
@@ -234,8 +235,7 @@ export function EmbedPicker({
                 {numbers[index]}
               </span>
             )}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={item.imageUrl} alt="" loading="lazy" decoding="async" />
+            <TileImage src={item.imageUrl} alt="" />
             <span>{item.name}</span>
           </button>
         </li>

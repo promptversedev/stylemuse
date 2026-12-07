@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/IconSprite";
+import { TileImage } from "@/components/TileImage";
 
 const CATEGORY_ORDER = ["Saree", "Lehenga"];
 
@@ -86,14 +87,7 @@ export function JewelleryPicker({
                   title={item.name}
                   onClick={() => onSelect(item.id)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="tile__media"
-                    src={item.imageUrl}
-                    alt={item.name}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <TileImage className="tile__media" src={item.imageUrl} alt={item.name} />
                   <span className="tile__name">{item.name}</span>
                   <span className="tile__check">
                     <Icon id="i-check" />

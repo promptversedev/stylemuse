@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/IconSprite";
 import { FilterSelect, filterStyles as fs } from "@/components/FilterSelect";
 import { createClient } from "@/lib/supabase/client";
+import { TileImage } from "@/components/TileImage";
 
 export type BackgroundPickerItem = {
   id: string;
@@ -185,14 +186,7 @@ export function BackgroundPicker({
                   title={[bg.title ?? bg.name, bg.category, bg.environment].filter(Boolean).join(" · ")}
                   onClick={() => onSelect(bg.id)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="tile__media"
-                    src={bg.imageUrl}
-                    alt={bg.title ?? bg.name}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <TileImage className="tile__media" src={bg.imageUrl} alt={bg.title ?? bg.name} />
                   <span className="tile__name">{bg.name}</span>
                   <span className="tile__check">
                     <Icon id="i-check" />
