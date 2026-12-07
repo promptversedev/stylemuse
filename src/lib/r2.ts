@@ -11,6 +11,15 @@ export function r2PublicUrl(key: string): string {
 }
 
 /**
+ * Where this site shows a catalogue thumbnail from: its own /img route (src/app/img/[...key]/route.ts), which reads
+ * the bucket through the Worker's binding and is much faster than the r2.dev address. Same-origin and relative, so
+ * it is for drawing on StyleMuse's own pages only; anything sent to a partner site keeps r2PublicUrl.
+ */
+export function thumbnailUrl(key: string): string {
+  return `/img/${key.replace(/^\//, "")}`;
+}
+
+/**
  * The makeup that rides along with a jewellery pick.
  *
  * Makeup exists only as an original — it is never shown, only sent to
