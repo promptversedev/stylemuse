@@ -20,10 +20,8 @@ export type EmbedKind = "model" | "background" | "jewellery" | "hairstyle";
 export type EmbedItem = {
   id: string;
   name: string;
-  /** Thumbnail at its public address: what the host page receives with a pick. */
+  /** Thumbnail, which is what this grid draws. */
   imageUrl: string;
-  /** The same thumbnail served through this site, which the grid draws (faster); imageUrl when absent. */
-  thumbnailUrl?: string;
   /** Full-resolution asset, for whatever the host page generates with. */
   originalUrl: string;
   /**
@@ -237,7 +235,7 @@ export function EmbedPicker({
                 {numbers[index]}
               </span>
             )}
-            <TileImage src={item.thumbnailUrl ?? item.imageUrl} alt="" />
+            <TileImage src={item.imageUrl} alt="" />
             <span>{item.name}</span>
           </button>
         </li>

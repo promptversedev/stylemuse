@@ -8,12 +8,11 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  // The catalogue bucket, read by the /img route (src/app/img/[...key]/route.ts) to serve thumbnails to StyleMuse's
-  // own grids: the public r2.dev address (NEXT_PUBLIC_R2_PUBLIC_URL below) is uncached and slow from India, and is
-  // kept for what partner sites receive. The bucket is in the same account as this Worker.
-  "r2_buckets": [
-    { "binding": "BUCKET", "bucket_name": "stylemuse" }
-  ],
+  // No r2_buckets binding: the app loads images only through the R2 bucket's
+  // public HTTPS URL (NEXT_PUBLIC_R2_PUBLIC_URL below). Serving thumbnails
+  // through this Worker instead was tried (Dec 2026) and was slower: from
+  // India both are answered in Europe, and the Worker then adds a trip to
+  // the APAC bucket.
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://ocevxoifcfrdchcmauku.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jZXZ4b2lmY2ZyZGNoY21hdWt1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwODg5NTIsImV4cCI6MjEwNTY2NDk1Mn0.o54IRkpQaHAWlUcS_ebTvM89s0-aGFMJ4T3H9UBeJsA",

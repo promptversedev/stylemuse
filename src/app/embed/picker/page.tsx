@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { makeupPick, r2PublicUrl, thumbnailUrl } from "@/lib/r2";
+import { makeupPick, r2PublicUrl } from "@/lib/r2";
 import { resolveIntegration } from "@/lib/integration";
 import { EmbedPicker, type EmbedItem, type EmbedKind } from "@/components/EmbedPicker";
 
@@ -94,8 +94,6 @@ export default async function EmbedPickerPage({
     id: row.id,
     name: row.name,
     imageUrl: r2PublicUrl(row.image_key),
-    // What the grid draws: the same thumbnail through this site, much faster than r2.dev (see thumbnailUrl).
-    thumbnailUrl: thumbnailUrl(row.image_key),
     // The grid never loads this; it rides along so the host page can feed
     // the full-resolution asset to a generator instead of the tile.
     originalUrl: r2PublicUrl(row.original_key ?? row.image_key),
