@@ -38,6 +38,8 @@ export type EmbedItem = {
   title?: string | null;
   /** Backgrounds: Indoor / Outdoor / Studio / Indoor-Outdoor Transitional. */
   environment?: string | null;
+  /** Backgrounds: the things in the picture, as one line of text, searched along with the title. */
+  objects?: string | null;
 };
 
 /**

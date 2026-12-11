@@ -17,7 +17,7 @@ export default async function HomePage() {
         .order("sort_order", { ascending: true }),
       supabase
         .from("backgrounds")
-        .select("id, name, title, image_key, category, environment")
+        .select("id, name, title, image_key, category, environment, visible_elements")
         .order("sort_order", { ascending: true }),
       supabase
         .from("jewellery")
@@ -46,6 +46,8 @@ export default async function HomePage() {
     imageUrl: r2PublicUrl(b.image_key),
     category: b.category,
     environment: b.environment,
+    // The things in the picture, searched along with the title ("lamp" finds a background whose title does not say lamp).
+    objects: ((b.visible_elements as string[] | null) ?? []).join(" · "),
   }));
 
   const jewelleryItems: JewelleryPickerItem[] = (jewellery ?? []).map((j) => ({

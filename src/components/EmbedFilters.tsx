@@ -9,19 +9,22 @@ export type EmbedFilterable = {
   title?: string | null;
   category?: string | null;
   environment?: string | null;
+  /** Backgrounds: the things in the picture, as one line of text. */
+  objects?: string | null;
 };
 
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 
 /**
- * The search rule: every word typed must begin a word of the item's name or
- * title ("chand" finds "Crystal Chandelier"). The same rule the app's
- * Background tab and the database's title search use.
+ * The search rule: every word typed must begin a word of the item's name, title
+ * or objects ("chand" finds "Crystal Chandelier", "lamp" a room with a floor
+ * lamp in it). The same rule the app's Background tab and the database's
+ * search_backgrounds use.
  */
 export function matchesQuery(item: EmbedFilterable, query: string) {
   const typed = words(query);
   if (!typed.length) return true;
-  const own = words(`${item.name} ${item.title ?? ""}`);
+  const own = words(`${item.name} ${item.title ?? ""} ${item.objects ?? ""}`);
   return typed.every((t) => own.some((w) => w.startsWith(t)));
 }
 

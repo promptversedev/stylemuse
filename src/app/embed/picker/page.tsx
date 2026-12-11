@@ -61,6 +61,7 @@ export default async function EmbedPickerPage({
     category?: string | null;
     title?: string | null;
     environment?: string | null;
+    visible_elements?: string[] | null;
   };
 
   /**
@@ -83,7 +84,7 @@ export default async function EmbedPickerPage({
       : kind === "jewellery"
         ? "id, name, image_key, original_key, makeup_original_key, category"
         : kind === "background"
-          ? "id, name, title, image_key, original_key, category, environment"
+          ? "id, name, title, image_key, original_key, category, environment, visible_elements"
           : "id, name, image_key, original_key, category";
 
   let query = supabase.from(TABLE[kind]).select(columns).order("sort_order", { ascending: true });
@@ -103,6 +104,8 @@ export default async function EmbedPickerPage({
     category: row.category ?? null,
     title: row.title ?? null,
     environment: row.environment ?? null,
+    // Backgrounds: the things in the picture, searched along with the title.
+    objects: row.visible_elements?.length ? row.visible_elements.join(" · ") : null,
   }));
 
   return (

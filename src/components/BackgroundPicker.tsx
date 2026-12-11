@@ -15,6 +15,8 @@ export type BackgroundPickerItem = {
   category: string | null;
   /** Indoor / Outdoor / Studio / Indoor-Outdoor Transitional. */
   environment: string | null;
+  /** The things in the picture as one line of text ("brass floor lamp · velvet sofa"), searched along with the title. */
+  objects?: string | null;
 };
 
 /** The values present with how many of each, most common first. */
@@ -32,17 +34,20 @@ function counted(list: BackgroundPickerItem[], key: "environment" | "category", 
 }
 
 /** Lower-cased words, split the same way the database splits them. */
-const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).slice(0, 8);
+const split = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+/** What was typed: at most 8 words, as search_backgrounds takes. */
+const words = (s: string) => split(s).slice(0, 8);
 
 /**
  * The search rule, run here as well as in the database: every word typed must
- * begin a word of the title. It is the same rule search_backgrounds applies
- * through the title tsvector (migration 0008), so the two always agree.
+ * begin a word of the title or of the things in the picture. It is the same rule
+ * search_backgrounds applies through words_search (migration 0016), so the two
+ * always agree.
  */
-function titleMatches(title: string | null, typed: string[]) {
-  if (!title) return false;
-  const titleWords = words(title);
-  return typed.every((t) => titleWords.some((w) => w.startsWith(t)));
+function matches(bg: BackgroundPickerItem, typed: string[]) {
+  const own = split(`${bg.title ?? ""} ${bg.objects ?? ""}`);
+  if (!own.length) return false;
+  return typed.every((t) => own.some((w) => w.startsWith(t)));
 }
 
 const SEARCH_DELAY_MS = 120;
@@ -97,7 +102,7 @@ export function BackgroundPicker({
   // Search narrows the list first; the dropdowns and their counts then work
   // within what it found, so a count always matches what the grid will show.
   const searched = useMemo(
-    () => (typed.length ? items.filter((b) => titleMatches(b.title, typed)) : items),
+    () => (typed.length ? items.filter((b) => matches(b, typed)) : items),
     [items, typed],
   );
   const inEnvironment = useMemo(
@@ -120,7 +125,7 @@ export function BackgroundPicker({
     <section className="panel__section">
       <div className={`filters ${fs.bar}`}>
         <label className={fs.search}>
-          <span className="sr-only">Search backgrounds by title</span>
+          <span className="sr-only">Search backgrounds by title or by the things in them</span>
           <svg className={fs.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <circle cx="11" cy="11" r="6.5" />
             <path d="m16 16 4.5 4.5" strokeLinecap="round" />
@@ -131,7 +136,7 @@ export function BackgroundPicker({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}
-            placeholder="Search by title…"
+            placeholder="Search: arch, lamp, sofa…"
             autoComplete="off"
             spellCheck={false}
           />
@@ -212,7 +217,7 @@ export function BackgroundPicker({
         </ul>
         {sorted.length === 0 && (
           <p className="picker__empty">
-            {q ? `No background title matches “${query.trim()}”.` : "No background matches these filters."}
+            {q ? `No background matches “${query.trim()}”.` : "No background matches these filters."}
           </p>
         )}
       </div>
